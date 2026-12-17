@@ -1,0 +1,22 @@
+ERMHDR	19.12	2027-05-03	Project	PLANNER	planner	dbxDatabaseNoName	Project Management	USD
+%T	PROJECT
+%F	proj_id	proj_short_name	clndr_id	plan_start_date	plan_end_date	last_recalc_date	export_flag
+%R	100	TANK-A	10	2027-05-03 08:00			N
+%R	200	TANK-B	10	2027-06-07 08:00		2027-06-07 08:00	Y
+%T	CALENDAR
+%F	clndr_id	clndr_name	clndr_type	proj_id	base_clndr_id	day_hr_cnt	clndr_data
+%R	10	Weekdays	CA_Base			8	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(s|08:00|f|16:00)())))(0||3()((0||0(s|08:00|f|16:00)())))(0||4()((0||0(s|08:00|f|16:00)())))(0||5()((0||0(s|08:00|f|16:00)())))(0||6()((0||0(s|08:00|f|16:00)())))(0||7()())))(0||Exceptions()())))
+%T	PROJWBS
+%F	wbs_id	proj_id	parent_wbs_id	wbs_short_name	wbs_name	seq_num	proj_node_flag
+%R	1	100		TANK-A	Storage tank A	0	Y
+%R	2	200		TANK-B	Storage tank B	0	Y
+%T	TASK
+%F	task_id	proj_id	wbs_id	clndr_id	task_code	task_name	task_type	duration_type	complete_pct_type	target_drtn_hr_cnt	remain_drtn_hr_cnt
+%R	11	100	1	10	T100	Tank A footing	TT_Task	DT_FixedDUR2	CP_Drtn	40	40
+%R	21	200	2	10	T100	Tank B footing	TT_Task	DT_FixedDUR2	CP_Drtn	24	24
+%R	22	200	2		T200	Tank B shell	TT_Task	DT_FixedDUR2	CP_Drtn	80	80
+%T	TASKPRED
+%F	task_pred_id	task_id	pred_task_id	proj_id	pred_proj_id	pred_type	lag_hr_cnt
+%R	1	22	21	200	200	PR_FS	0
+%R	2	21	11	200	100	PR_FS	0
+%E

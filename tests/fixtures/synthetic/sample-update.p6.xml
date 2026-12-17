@@ -1,0 +1,737 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<APIBusinessObjects>
+  <Resource>
+    <DefaultUnitsPerTime>4</DefaultUnitsPerTime>
+    <Id>R1</Id>
+    <Name>Concrete crew</Name>
+    <ObjectId>1</ObjectId>
+    <ResourceType>Labor</ResourceType>
+  </Resource>
+  <Resource>
+    <DefaultUnitsPerTime>1</DefaultUnitsPerTime>
+    <Id>R2</Id>
+    <Name>Electrician</Name>
+    <ObjectId>2</ObjectId>
+    <ResourceType>Labor</ResourceType>
+  </Resource>
+  <Resource>
+    <DefaultUnitsPerTime>1</DefaultUnitsPerTime>
+    <Id>R3</Id>
+    <Name>Excavator</Name>
+    <ObjectId>3</ObjectId>
+    <ResourceType>Nonlabor</ResourceType>
+  </Resource>
+  <ResourceRate>
+    <EffectiveDate>2027-01-01T00:00:00</EffectiveDate>
+    <ObjectId>1</ObjectId>
+    <PricePerUnit>85</PricePerUnit>
+    <ResourceObjectId>1</ResourceObjectId>
+  </ResourceRate>
+  <ResourceRate>
+    <EffectiveDate>2027-01-01T00:00:00</EffectiveDate>
+    <ObjectId>2</ObjectId>
+    <PricePerUnit>110</PricePerUnit>
+    <ResourceObjectId>2</ResourceObjectId>
+  </ResourceRate>
+  <ResourceRate>
+    <EffectiveDate>2027-01-01T00:00:00</EffectiveDate>
+    <ObjectId>3</ObjectId>
+    <PricePerUnit>150</PricePerUnit>
+    <ResourceObjectId>3</ResourceObjectId>
+  </ResourceRate>
+  <Project>
+    <ActivityDefaultCalendarObjectId>1</ActivityDefaultCalendarObjectId>
+    <DataDate>2027-03-15T08:00:00</DataDate>
+    <Id>SAMPLE-1</Id>
+    <Name>Sample pump station upgrade</Name>
+    <ObjectId>1</ObjectId>
+    <PlannedStartDate>2027-03-01T08:00:00</PlannedStartDate>
+    <WBSObjectId>6</WBSObjectId>
+    <Calendar>
+      <HoursPerDay>8</HoursPerDay>
+      <Name>Five-day week</Name>
+      <ObjectId>1</ObjectId>
+      <ProjectObjectId>1</ProjectObjectId>
+      <Type>Project</Type>
+      <StandardWorkWeek>
+        <StandardWorkHours>
+          <DayOfWeek>Sunday</DayOfWeek>
+        </StandardWorkHours>
+        <StandardWorkHours>
+          <DayOfWeek>Monday</DayOfWeek>
+          <WorkTime>
+            <Start>08:00:00</Start>
+            <Finish>15:59:00</Finish>
+          </WorkTime>
+        </StandardWorkHours>
+        <StandardWorkHours>
+          <DayOfWeek>Tuesday</DayOfWeek>
+          <WorkTime>
+            <Start>08:00:00</Start>
+            <Finish>15:59:00</Finish>
+          </WorkTime>
+        </StandardWorkHours>
+        <StandardWorkHours>
+          <DayOfWeek>Wednesday</DayOfWeek>
+          <WorkTime>
+            <Start>08:00:00</Start>
+            <Finish>15:59:00</Finish>
+          </WorkTime>
+        </StandardWorkHours>
+        <StandardWorkHours>
+          <DayOfWeek>Thursday</DayOfWeek>
+          <WorkTime>
+            <Start>08:00:00</Start>
+            <Finish>15:59:00</Finish>
+          </WorkTime>
+        </StandardWorkHours>
+        <StandardWorkHours>
+          <DayOfWeek>Friday</DayOfWeek>
+          <WorkTime>
+            <Start>08:00:00</Start>
+            <Finish>15:59:00</Finish>
+          </WorkTime>
+        </StandardWorkHours>
+        <StandardWorkHours>
+          <DayOfWeek>Saturday</DayOfWeek>
+        </StandardWorkHours>
+      </StandardWorkWeek>
+      <HolidayOrExceptions>
+        <HolidayOrException>
+          <Date>2027-05-31T00:00:00</Date>
+        </HolidayOrException>
+        <HolidayOrException>
+          <Date>2027-07-05T00:00:00</Date>
+        </HolidayOrException>
+      </HolidayOrExceptions>
+    </Calendar>
+    <Calendar>
+      <HoursPerDay>8</HoursPerDay>
+      <Name>Seven-day week</Name>
+      <ObjectId>2</ObjectId>
+      <ProjectObjectId>1</ProjectObjectId>
+      <Type>Project</Type>
+      <StandardWorkWeek>
+        <StandardWorkHours>
+          <DayOfWeek>Sunday</DayOfWeek>
+          <WorkTime>
+            <Start>08:00:00</Start>
+            <Finish>15:59:00</Finish>
+          </WorkTime>
+        </StandardWorkHours>
+        <StandardWorkHours>
+          <DayOfWeek>Monday</DayOfWeek>
+          <WorkTime>
+            <Start>08:00:00</Start>
+            <Finish>15:59:00</Finish>
+          </WorkTime>
+        </StandardWorkHours>
+        <StandardWorkHours>
+          <DayOfWeek>Tuesday</DayOfWeek>
+          <WorkTime>
+            <Start>08:00:00</Start>
+            <Finish>15:59:00</Finish>
+          </WorkTime>
+        </StandardWorkHours>
+        <StandardWorkHours>
+          <DayOfWeek>Wednesday</DayOfWeek>
+          <WorkTime>
+            <Start>08:00:00</Start>
+            <Finish>15:59:00</Finish>
+          </WorkTime>
+        </StandardWorkHours>
+        <StandardWorkHours>
+          <DayOfWeek>Thursday</DayOfWeek>
+          <WorkTime>
+            <Start>08:00:00</Start>
+            <Finish>15:59:00</Finish>
+          </WorkTime>
+        </StandardWorkHours>
+        <StandardWorkHours>
+          <DayOfWeek>Friday</DayOfWeek>
+          <WorkTime>
+            <Start>08:00:00</Start>
+            <Finish>15:59:00</Finish>
+          </WorkTime>
+        </StandardWorkHours>
+        <StandardWorkHours>
+          <DayOfWeek>Saturday</DayOfWeek>
+          <WorkTime>
+            <Start>08:00:00</Start>
+            <Finish>15:59:00</Finish>
+          </WorkTime>
+        </StandardWorkHours>
+      </StandardWorkWeek>
+      <HolidayOrExceptions/>
+    </Calendar>
+    <WBS>
+      <Code>SAMPLE.1</Code>
+      <Name>General and procurement</Name>
+      <ObjectId>1</ObjectId>
+      <ProjectObjectId>1</ProjectObjectId>
+      <SequenceNumber>1</SequenceNumber>
+    </WBS>
+    <WBS>
+      <Code>SAMPLE.2</Code>
+      <Name>Site work</Name>
+      <ObjectId>2</ObjectId>
+      <ProjectObjectId>1</ProjectObjectId>
+      <SequenceNumber>2</SequenceNumber>
+    </WBS>
+    <WBS>
+      <Code>SAMPLE.3</Code>
+      <Name>Wet well structure</Name>
+      <ObjectId>3</ObjectId>
+      <ProjectObjectId>1</ProjectObjectId>
+      <SequenceNumber>3</SequenceNumber>
+    </WBS>
+    <WBS>
+      <Code>SAMPLE.4</Code>
+      <Name>Mechanical and electrical</Name>
+      <ObjectId>4</ObjectId>
+      <ProjectObjectId>1</ProjectObjectId>
+      <SequenceNumber>4</SequenceNumber>
+    </WBS>
+    <WBS>
+      <Code>SAMPLE.5</Code>
+      <Name>Completion</Name>
+      <ObjectId>5</ObjectId>
+      <ProjectObjectId>1</ProjectObjectId>
+      <SequenceNumber>5</SequenceNumber>
+    </WBS>
+    <ActivityCodeType>
+      <Name>Area</Name>
+      <ObjectId>1</ObjectId>
+      <ProjectObjectId>1</ProjectObjectId>
+      <Scope>Project</Scope>
+    </ActivityCodeType>
+    <ActivityCodeType>
+      <Name>Responsibility</Name>
+      <ObjectId>2</ObjectId>
+      <ProjectObjectId>1</ProjectObjectId>
+      <Scope>Project</Scope>
+    </ActivityCodeType>
+    <ActivityCode>
+      <CodeTypeObjectId>1</CodeTypeObjectId>
+      <CodeValue>SITE</CodeValue>
+      <Description>Site</Description>
+      <ObjectId>1</ObjectId>
+    </ActivityCode>
+    <ActivityCode>
+      <CodeTypeObjectId>1</CodeTypeObjectId>
+      <CodeValue>WW</CodeValue>
+      <Description>Wet well</Description>
+      <ObjectId>2</ObjectId>
+    </ActivityCode>
+    <ActivityCode>
+      <CodeTypeObjectId>1</CodeTypeObjectId>
+      <CodeValue>WW.IN</CodeValue>
+      <Description>Wet well interior</Description>
+      <ObjectId>3</ObjectId>
+      <ParentObjectId>2</ParentObjectId>
+    </ActivityCode>
+    <ActivityCode>
+      <CodeTypeObjectId>2</CodeTypeObjectId>
+      <CodeValue>GC</CodeValue>
+      <Description>General contractor</Description>
+      <ObjectId>4</ObjectId>
+    </ActivityCode>
+    <ActivityCode>
+      <CodeTypeObjectId>2</CodeTypeObjectId>
+      <CodeValue>EL</CodeValue>
+      <Description>Electrical subcontractor</Description>
+      <ObjectId>5</ObjectId>
+    </ActivityCode>
+    <Activity>
+      <ActualFinishDate>2027-03-01T16:00:00</ActualFinishDate>
+      <ActualStartDate>2027-03-01T08:00:00</ActualStartDate>
+      <CalendarObjectId>1</CalendarObjectId>
+      <DurationType>Fixed Duration and Units</DurationType>
+      <Id>A1000</Id>
+      <Name>Notice to proceed</Name>
+      <ObjectId>7</ObjectId>
+      <PercentCompleteType>Duration</PercentCompleteType>
+      <PlannedDuration>0</PlannedDuration>
+      <ProjectObjectId>1</ProjectObjectId>
+      <Status>Completed</Status>
+      <Type>Start Milestone</Type>
+      <WBSObjectId>1</WBSObjectId>
+    </Activity>
+    <Activity>
+      <ActualFinishDate>2027-03-04T16:00:00</ActualFinishDate>
+      <ActualStartDate>2027-03-02T08:00:00</ActualStartDate>
+      <CalendarObjectId>1</CalendarObjectId>
+      <DurationType>Fixed Duration and Units</DurationType>
+      <Id>A1010</Id>
+      <Name>Mobilize to site</Name>
+      <ObjectId>8</ObjectId>
+      <PercentCompleteType>Duration</PercentCompleteType>
+      <PlannedDuration>24</PlannedDuration>
+      <ProjectObjectId>1</ProjectObjectId>
+      <Status>Completed</Status>
+      <Type>Task Dependent</Type>
+      <WBSObjectId>1</WBSObjectId>
+      <Code>
+        <TypeObjectId>1</TypeObjectId>
+        <ValueObjectId>1</ValueObjectId>
+      </Code>
+      <Code>
+        <TypeObjectId>2</TypeObjectId>
+        <ValueObjectId>4</ValueObjectId>
+      </Code>
+    </Activity>
+    <Activity>
+      <ActualStartDate>2027-03-02T08:00:00</ActualStartDate>
+      <CalendarObjectId>1</CalendarObjectId>
+      <DurationType>Fixed Duration and Units</DurationType>
+      <Id>A1020</Id>
+      <Name>Submittals: pumps and motors</Name>
+      <ObjectId>9</ObjectId>
+      <PercentCompleteType>Duration</PercentCompleteType>
+      <PlannedDuration>80</PlannedDuration>
+      <PlannedStartDate>2027-03-02T08:00:00</PlannedStartDate>
+      <ProjectObjectId>1</ProjectObjectId>
+      <RemainingDuration>16</RemainingDuration>
+      <Status>In Progress</Status>
+      <Type>Task Dependent</Type>
+      <WBSObjectId>1</WBSObjectId>
+    </Activity>
+    <Activity>
+      <CalendarObjectId>1</CalendarObjectId>
+      <DurationType>Fixed Duration and Units</DurationType>
+      <Id>A1030</Id>
+      <Name>Fabricate and deliver pumps</Name>
+      <ObjectId>10</ObjectId>
+      <PercentCompleteType>Duration</PercentCompleteType>
+      <PlannedDuration>320</PlannedDuration>
+      <ProjectObjectId>1</ProjectObjectId>
+      <Status>Not Started</Status>
+      <Type>Task Dependent</Type>
+      <WBSObjectId>1</WBSObjectId>
+    </Activity>
+    <Activity>
+      <ActualStartDate>2027-03-08T08:00:00</ActualStartDate>
+      <CalendarObjectId>1</CalendarObjectId>
+      <DurationType>Fixed Duration and Units</DurationType>
+      <Id>A1040</Id>
+      <Name>Excavate wet well</Name>
+      <ObjectId>11</ObjectId>
+      <PercentCompleteType>Duration</PercentCompleteType>
+      <PlannedDuration>64</PlannedDuration>
+      <PlannedStartDate>2027-03-08T08:00:00</PlannedStartDate>
+      <ProjectObjectId>1</ProjectObjectId>
+      <RemainingDuration>24</RemainingDuration>
+      <Status>In Progress</Status>
+      <Type>Task Dependent</Type>
+      <WBSObjectId>2</WBSObjectId>
+      <Code>
+        <TypeObjectId>1</TypeObjectId>
+        <ValueObjectId>2</ValueObjectId>
+      </Code>
+      <Code>
+        <TypeObjectId>2</TypeObjectId>
+        <ValueObjectId>4</ValueObjectId>
+      </Code>
+    </Activity>
+    <Activity>
+      <CalendarObjectId>1</CalendarObjectId>
+      <DurationType>Fixed Duration and Units</DurationType>
+      <Id>A1050</Id>
+      <Name>Place base slab</Name>
+      <ObjectId>12</ObjectId>
+      <PercentCompleteType>Duration</PercentCompleteType>
+      <PlannedDuration>24</PlannedDuration>
+      <ProjectObjectId>1</ProjectObjectId>
+      <Status>Not Started</Status>
+      <Type>Task Dependent</Type>
+      <WBSObjectId>3</WBSObjectId>
+      <Code>
+        <TypeObjectId>1</TypeObjectId>
+        <ValueObjectId>2</ValueObjectId>
+      </Code>
+      <Code>
+        <TypeObjectId>2</TypeObjectId>
+        <ValueObjectId>4</ValueObjectId>
+      </Code>
+    </Activity>
+    <Activity>
+      <CalendarObjectId>2</CalendarObjectId>
+      <DurationType>Fixed Duration and Units</DurationType>
+      <Id>A1060</Id>
+      <Name>Cure base slab</Name>
+      <ObjectId>13</ObjectId>
+      <PercentCompleteType>Duration</PercentCompleteType>
+      <PlannedDuration>56</PlannedDuration>
+      <ProjectObjectId>1</ProjectObjectId>
+      <Status>Not Started</Status>
+      <Type>Task Dependent</Type>
+      <WBSObjectId>3</WBSObjectId>
+      <Code>
+        <TypeObjectId>1</TypeObjectId>
+        <ValueObjectId>2</ValueObjectId>
+      </Code>
+      <Code>
+        <TypeObjectId>2</TypeObjectId>
+        <ValueObjectId>4</ValueObjectId>
+      </Code>
+    </Activity>
+    <Activity>
+      <CalendarObjectId>1</CalendarObjectId>
+      <DurationType>Fixed Duration and Units</DurationType>
+      <Id>A1070</Id>
+      <Name>Form and place walls</Name>
+      <ObjectId>14</ObjectId>
+      <PercentCompleteType>Duration</PercentCompleteType>
+      <PlannedDuration>96</PlannedDuration>
+      <ProjectObjectId>1</ProjectObjectId>
+      <Status>Not Started</Status>
+      <Type>Task Dependent</Type>
+      <WBSObjectId>3</WBSObjectId>
+      <Code>
+        <TypeObjectId>1</TypeObjectId>
+        <ValueObjectId>2</ValueObjectId>
+      </Code>
+      <Code>
+        <TypeObjectId>2</TypeObjectId>
+        <ValueObjectId>4</ValueObjectId>
+      </Code>
+    </Activity>
+    <Activity>
+      <CalendarObjectId>1</CalendarObjectId>
+      <DurationType>Fixed Duration and Units</DurationType>
+      <Id>A1080</Id>
+      <Name>Backfill wet well</Name>
+      <ObjectId>15</ObjectId>
+      <PercentCompleteType>Duration</PercentCompleteType>
+      <PlannedDuration>40</PlannedDuration>
+      <ProjectObjectId>1</ProjectObjectId>
+      <Status>Not Started</Status>
+      <Type>Task Dependent</Type>
+      <WBSObjectId>2</WBSObjectId>
+      <Code>
+        <TypeObjectId>1</TypeObjectId>
+        <ValueObjectId>1</ValueObjectId>
+      </Code>
+      <Code>
+        <TypeObjectId>2</TypeObjectId>
+        <ValueObjectId>4</ValueObjectId>
+      </Code>
+    </Activity>
+    <Activity>
+      <CalendarObjectId>1</CalendarObjectId>
+      <DurationType>Fixed Duration and Units</DurationType>
+      <Id>A1090</Id>
+      <Name>Set pumps and piping</Name>
+      <ObjectId>16</ObjectId>
+      <PercentCompleteType>Duration</PercentCompleteType>
+      <PlannedDuration>32</PlannedDuration>
+      <ProjectObjectId>1</ProjectObjectId>
+      <Status>Not Started</Status>
+      <Type>Task Dependent</Type>
+      <WBSObjectId>4</WBSObjectId>
+      <Code>
+        <TypeObjectId>1</TypeObjectId>
+        <ValueObjectId>3</ValueObjectId>
+      </Code>
+      <Code>
+        <TypeObjectId>2</TypeObjectId>
+        <ValueObjectId>4</ValueObjectId>
+      </Code>
+    </Activity>
+    <Activity>
+      <CalendarObjectId>1</CalendarObjectId>
+      <DurationType>Fixed Duration and Units</DurationType>
+      <Id>A1100</Id>
+      <Name>Electrical and controls</Name>
+      <ObjectId>17</ObjectId>
+      <PercentCompleteType>Duration</PercentCompleteType>
+      <PlannedDuration>120</PlannedDuration>
+      <ProjectObjectId>1</ProjectObjectId>
+      <Status>Not Started</Status>
+      <Type>Task Dependent</Type>
+      <WBSObjectId>4</WBSObjectId>
+      <Code>
+        <TypeObjectId>1</TypeObjectId>
+        <ValueObjectId>3</ValueObjectId>
+      </Code>
+      <Code>
+        <TypeObjectId>2</TypeObjectId>
+        <ValueObjectId>5</ValueObjectId>
+      </Code>
+    </Activity>
+    <Activity>
+      <CalendarObjectId>1</CalendarObjectId>
+      <DurationType>Fixed Duration and Units</DurationType>
+      <Id>A1110</Id>
+      <Name>Start-up and testing</Name>
+      <ObjectId>18</ObjectId>
+      <PercentCompleteType>Duration</PercentCompleteType>
+      <PlannedDuration>40</PlannedDuration>
+      <ProjectObjectId>1</ProjectObjectId>
+      <Status>Not Started</Status>
+      <Type>Task Dependent</Type>
+      <WBSObjectId>4</WBSObjectId>
+      <Code>
+        <TypeObjectId>1</TypeObjectId>
+        <ValueObjectId>3</ValueObjectId>
+      </Code>
+      <Code>
+        <TypeObjectId>2</TypeObjectId>
+        <ValueObjectId>5</ValueObjectId>
+      </Code>
+    </Activity>
+    <Activity>
+      <CalendarObjectId>1</CalendarObjectId>
+      <DurationType>Fixed Duration and Units</DurationType>
+      <Id>A1120</Id>
+      <Name>Site restoration</Name>
+      <ObjectId>19</ObjectId>
+      <PercentCompleteType>Duration</PercentCompleteType>
+      <PlannedDuration>48</PlannedDuration>
+      <ProjectObjectId>1</ProjectObjectId>
+      <Status>Not Started</Status>
+      <Type>Task Dependent</Type>
+      <WBSObjectId>2</WBSObjectId>
+      <Code>
+        <TypeObjectId>1</TypeObjectId>
+        <ValueObjectId>1</ValueObjectId>
+      </Code>
+      <Code>
+        <TypeObjectId>2</TypeObjectId>
+        <ValueObjectId>4</ValueObjectId>
+      </Code>
+    </Activity>
+    <Activity>
+      <CalendarObjectId>1</CalendarObjectId>
+      <DurationType>Fixed Duration and Units</DurationType>
+      <Id>A1130</Id>
+      <Name>Substantial completion</Name>
+      <ObjectId>20</ObjectId>
+      <PercentCompleteType>Duration</PercentCompleteType>
+      <PlannedDuration>0</PlannedDuration>
+      <PrimaryConstraintDate>2027-08-31T16:00:00</PrimaryConstraintDate>
+      <PrimaryConstraintType>Finish On or Before</PrimaryConstraintType>
+      <ProjectObjectId>1</ProjectObjectId>
+      <Status>Not Started</Status>
+      <Type>Finish Milestone</Type>
+      <WBSObjectId>5</WBSObjectId>
+    </Activity>
+    <ResourceAssignment>
+      <ActivityObjectId>11</ActivityObjectId>
+      <ActualCost>6000</ActualCost>
+      <ActualOvertimeCost>0</ActualOvertimeCost>
+      <ActualOvertimeUnits>0</ActualOvertimeUnits>
+      <ActualRegularCost>6000</ActualRegularCost>
+      <ActualRegularUnits>40</ActualRegularUnits>
+      <ActualUnits>40</ActualUnits>
+      <ObjectId>1</ObjectId>
+      <PlannedCost>9600</PlannedCost>
+      <PlannedUnits>64</PlannedUnits>
+      <ProjectObjectId>1</ProjectObjectId>
+      <RemainingCost>3600</RemainingCost>
+      <RemainingUnits>24</RemainingUnits>
+      <ResourceObjectId>3</ResourceObjectId>
+    </ResourceAssignment>
+    <ResourceAssignment>
+      <ActivityObjectId>12</ActivityObjectId>
+      <ActualCost>0</ActualCost>
+      <ActualOvertimeCost>0</ActualOvertimeCost>
+      <ActualOvertimeUnits>0</ActualOvertimeUnits>
+      <ActualRegularCost>0</ActualRegularCost>
+      <ActualRegularUnits>0</ActualRegularUnits>
+      <ActualUnits>0</ActualUnits>
+      <ObjectId>2</ObjectId>
+      <PlannedCost>8160</PlannedCost>
+      <PlannedUnits>96</PlannedUnits>
+      <ProjectObjectId>1</ProjectObjectId>
+      <RemainingCost>8160</RemainingCost>
+      <RemainingUnits>96</RemainingUnits>
+      <ResourceObjectId>1</ResourceObjectId>
+    </ResourceAssignment>
+    <ResourceAssignment>
+      <ActivityObjectId>14</ActivityObjectId>
+      <ActualCost>0</ActualCost>
+      <ActualOvertimeCost>0</ActualOvertimeCost>
+      <ActualOvertimeUnits>0</ActualOvertimeUnits>
+      <ActualRegularCost>0</ActualRegularCost>
+      <ActualRegularUnits>0</ActualRegularUnits>
+      <ActualUnits>0</ActualUnits>
+      <ObjectId>3</ObjectId>
+      <PlannedCost>32640</PlannedCost>
+      <PlannedUnits>384</PlannedUnits>
+      <ProjectObjectId>1</ProjectObjectId>
+      <RemainingCost>32640</RemainingCost>
+      <RemainingUnits>384</RemainingUnits>
+      <ResourceObjectId>1</ResourceObjectId>
+    </ResourceAssignment>
+    <ResourceAssignment>
+      <ActivityObjectId>17</ActivityObjectId>
+      <ActualCost>0</ActualCost>
+      <ActualOvertimeCost>0</ActualOvertimeCost>
+      <ActualOvertimeUnits>0</ActualOvertimeUnits>
+      <ActualRegularCost>0</ActualRegularCost>
+      <ActualRegularUnits>0</ActualRegularUnits>
+      <ActualUnits>0</ActualUnits>
+      <ObjectId>4</ObjectId>
+      <PlannedCost>26400</PlannedCost>
+      <PlannedUnits>240</PlannedUnits>
+      <ProjectObjectId>1</ProjectObjectId>
+      <RemainingCost>26400</RemainingCost>
+      <RemainingUnits>240</RemainingUnits>
+      <ResourceObjectId>2</ResourceObjectId>
+    </ResourceAssignment>
+    <ActivityExpense>
+      <ActivityObjectId>10</ActivityObjectId>
+      <ActualCost>0</ActualCost>
+      <ExpenseItem>Pumps and motors</ExpenseItem>
+      <ObjectId>1</ObjectId>
+      <PlannedCost>185000</PlannedCost>
+      <ProjectObjectId>1</ProjectObjectId>
+      <RemainingCost>185000</RemainingCost>
+    </ActivityExpense>
+    <Relationship>
+      <Lag>0</Lag>
+      <ObjectId>1</ObjectId>
+      <PredecessorActivityObjectId>7</PredecessorActivityObjectId>
+      <PredecessorProjectObjectId>1</PredecessorProjectObjectId>
+      <SuccessorActivityObjectId>8</SuccessorActivityObjectId>
+      <SuccessorProjectObjectId>1</SuccessorProjectObjectId>
+      <Type>Finish to Start</Type>
+    </Relationship>
+    <Relationship>
+      <Lag>0</Lag>
+      <ObjectId>2</ObjectId>
+      <PredecessorActivityObjectId>7</PredecessorActivityObjectId>
+      <PredecessorProjectObjectId>1</PredecessorProjectObjectId>
+      <SuccessorActivityObjectId>9</SuccessorActivityObjectId>
+      <SuccessorProjectObjectId>1</SuccessorProjectObjectId>
+      <Type>Finish to Start</Type>
+    </Relationship>
+    <Relationship>
+      <Lag>0</Lag>
+      <ObjectId>3</ObjectId>
+      <PredecessorActivityObjectId>8</PredecessorActivityObjectId>
+      <PredecessorProjectObjectId>1</PredecessorProjectObjectId>
+      <SuccessorActivityObjectId>11</SuccessorActivityObjectId>
+      <SuccessorProjectObjectId>1</SuccessorProjectObjectId>
+      <Type>Finish to Start</Type>
+    </Relationship>
+    <Relationship>
+      <Lag>0</Lag>
+      <ObjectId>4</ObjectId>
+      <PredecessorActivityObjectId>9</PredecessorActivityObjectId>
+      <PredecessorProjectObjectId>1</PredecessorProjectObjectId>
+      <SuccessorActivityObjectId>10</SuccessorActivityObjectId>
+      <SuccessorProjectObjectId>1</SuccessorProjectObjectId>
+      <Type>Finish to Start</Type>
+    </Relationship>
+    <Relationship>
+      <Lag>0</Lag>
+      <ObjectId>5</ObjectId>
+      <PredecessorActivityObjectId>10</PredecessorActivityObjectId>
+      <PredecessorProjectObjectId>1</PredecessorProjectObjectId>
+      <SuccessorActivityObjectId>16</SuccessorActivityObjectId>
+      <SuccessorProjectObjectId>1</SuccessorProjectObjectId>
+      <Type>Finish to Start</Type>
+    </Relationship>
+    <Relationship>
+      <Lag>0</Lag>
+      <ObjectId>6</ObjectId>
+      <PredecessorActivityObjectId>11</PredecessorActivityObjectId>
+      <PredecessorProjectObjectId>1</PredecessorProjectObjectId>
+      <SuccessorActivityObjectId>12</SuccessorActivityObjectId>
+      <SuccessorProjectObjectId>1</SuccessorProjectObjectId>
+      <Type>Finish to Start</Type>
+    </Relationship>
+    <Relationship>
+      <Lag>0</Lag>
+      <ObjectId>7</ObjectId>
+      <PredecessorActivityObjectId>12</PredecessorActivityObjectId>
+      <PredecessorProjectObjectId>1</PredecessorProjectObjectId>
+      <SuccessorActivityObjectId>13</SuccessorActivityObjectId>
+      <SuccessorProjectObjectId>1</SuccessorProjectObjectId>
+      <Type>Finish to Start</Type>
+    </Relationship>
+    <Relationship>
+      <Lag>0</Lag>
+      <ObjectId>8</ObjectId>
+      <PredecessorActivityObjectId>13</PredecessorActivityObjectId>
+      <PredecessorProjectObjectId>1</PredecessorProjectObjectId>
+      <SuccessorActivityObjectId>14</SuccessorActivityObjectId>
+      <SuccessorProjectObjectId>1</SuccessorProjectObjectId>
+      <Type>Finish to Start</Type>
+    </Relationship>
+    <Relationship>
+      <Lag>0</Lag>
+      <ObjectId>9</ObjectId>
+      <PredecessorActivityObjectId>14</PredecessorActivityObjectId>
+      <PredecessorProjectObjectId>1</PredecessorProjectObjectId>
+      <SuccessorActivityObjectId>15</SuccessorActivityObjectId>
+      <SuccessorProjectObjectId>1</SuccessorProjectObjectId>
+      <Type>Finish to Start</Type>
+    </Relationship>
+    <Relationship>
+      <Lag>0</Lag>
+      <ObjectId>10</ObjectId>
+      <PredecessorActivityObjectId>14</PredecessorActivityObjectId>
+      <PredecessorProjectObjectId>1</PredecessorProjectObjectId>
+      <SuccessorActivityObjectId>16</SuccessorActivityObjectId>
+      <SuccessorProjectObjectId>1</SuccessorProjectObjectId>
+      <Type>Finish to Start</Type>
+    </Relationship>
+    <Relationship>
+      <Lag>0</Lag>
+      <ObjectId>11</ObjectId>
+      <PredecessorActivityObjectId>15</PredecessorActivityObjectId>
+      <PredecessorProjectObjectId>1</PredecessorProjectObjectId>
+      <SuccessorActivityObjectId>19</SuccessorActivityObjectId>
+      <SuccessorProjectObjectId>1</SuccessorProjectObjectId>
+      <Type>Finish to Start</Type>
+    </Relationship>
+    <Relationship>
+      <Lag>16</Lag>
+      <ObjectId>12</ObjectId>
+      <PredecessorActivityObjectId>16</PredecessorActivityObjectId>
+      <PredecessorProjectObjectId>1</PredecessorProjectObjectId>
+      <SuccessorActivityObjectId>17</SuccessorActivityObjectId>
+      <SuccessorProjectObjectId>1</SuccessorProjectObjectId>
+      <Type>Start to Start</Type>
+    </Relationship>
+    <Relationship>
+      <Lag>0</Lag>
+      <ObjectId>13</ObjectId>
+      <PredecessorActivityObjectId>16</PredecessorActivityObjectId>
+      <PredecessorProjectObjectId>1</PredecessorProjectObjectId>
+      <SuccessorActivityObjectId>18</SuccessorActivityObjectId>
+      <SuccessorProjectObjectId>1</SuccessorProjectObjectId>
+      <Type>Finish to Start</Type>
+    </Relationship>
+    <Relationship>
+      <Lag>0</Lag>
+      <ObjectId>14</ObjectId>
+      <PredecessorActivityObjectId>17</PredecessorActivityObjectId>
+      <PredecessorProjectObjectId>1</PredecessorProjectObjectId>
+      <SuccessorActivityObjectId>18</SuccessorActivityObjectId>
+      <SuccessorProjectObjectId>1</SuccessorProjectObjectId>
+      <Type>Finish to Start</Type>
+    </Relationship>
+    <Relationship>
+      <Lag>0</Lag>
+      <ObjectId>15</ObjectId>
+      <PredecessorActivityObjectId>18</PredecessorActivityObjectId>
+      <PredecessorProjectObjectId>1</PredecessorProjectObjectId>
+      <SuccessorActivityObjectId>20</SuccessorActivityObjectId>
+      <SuccessorProjectObjectId>1</SuccessorProjectObjectId>
+      <Type>Finish to Start</Type>
+    </Relationship>
+    <Relationship>
+      <Lag>0</Lag>
+      <ObjectId>16</ObjectId>
+      <PredecessorActivityObjectId>19</PredecessorActivityObjectId>
+      <PredecessorProjectObjectId>1</PredecessorProjectObjectId>
+      <SuccessorActivityObjectId>20</SuccessorActivityObjectId>
+      <SuccessorProjectObjectId>1</SuccessorProjectObjectId>
+      <Type>Finish to Start</Type>
+    </Relationship>
+  </Project>
+</APIBusinessObjects>

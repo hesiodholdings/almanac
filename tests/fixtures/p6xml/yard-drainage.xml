@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BusinessObjects>
+    <Calendar>
+        <Name>Four 10s</Name>
+        <ObjectId>7</ObjectId>
+        <Type>Global</Type>
+        <StandardWorkWeek>
+            <StandardWorkHours>
+                <DayOfWeek>2</DayOfWeek>
+                <WorkTime>
+                    <Start>06:00:00</Start>
+                    <Finish>15:59:00</Finish>
+                </WorkTime>
+            </StandardWorkHours>
+            <StandardWorkHours>
+                <DayOfWeek>3</DayOfWeek>
+                <WorkTime>
+                    <Start>06:00:00</Start>
+                    <Finish>15:59:00</Finish>
+                </WorkTime>
+            </StandardWorkHours>
+            <StandardWorkHours>
+                <DayOfWeek>4</DayOfWeek>
+                <WorkTime>
+                    <Start>06:00:00</Start>
+                    <Finish>15:59:00</Finish>
+                </WorkTime>
+            </StandardWorkHours>
+            <StandardWorkHours>
+                <DayOfWeek>5</DayOfWeek>
+                <WorkTime>
+                    <Start>06:00:00</Start>
+                    <Finish>15:59:00</Finish>
+                </WorkTime>
+            </StandardWorkHours>
+            <StandardWorkHours>
+                <DayOfWeek>6</DayOfWeek>
+                <WorkTime xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+            </StandardWorkHours>
+        </StandardWorkWeek>
+        <HolidayOrExceptions>
+            <HolidayOrException>
+                <Date>2027-09-06T00:00:00</Date>
+                <WorkTime xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+            </HolidayOrException>
+        </HolidayOrExceptions>
+    </Calendar>
+    <Project>
+        <ActivityDefaultCalendarObjectId>7</ActivityDefaultCalendarObjectId>
+        <Id>YD-01</Id>
+        <Name>Yard drainage, north</Name>
+        <ObjectId>31</ObjectId>
+        <PlannedStartDate>2027-08-02T06:00:00</PlannedStartDate>
+        <Activity>
+            <CalendarObjectId>7</CalendarObjectId>
+            <Id>N10</Id>
+            <Name>Trench and lay pipe</Name>
+            <ObjectId>3101</ObjectId>
+            <PlannedDuration>40</PlannedDuration>
+            <ProjectObjectId>31</ProjectObjectId>
+            <WBSObjectId>31</WBSObjectId>
+        </Activity>
+        <Activity>
+            <Id>N20</Id>
+            <Name>Set catch basins</Name>
+            <ObjectId>3102</ObjectId>
+            <PlannedDuration>30</PlannedDuration>
+            <ProjectObjectId>31</ProjectObjectId>
+        </Activity>
+        <Relationship>
+            <Lag>0</Lag>
+            <ObjectId>3191</ObjectId>
+            <PredecessorActivityObjectId>3101</PredecessorActivityObjectId>
+            <SuccessorActivityObjectId>3102</SuccessorActivityObjectId>
+            <Type>Finish to Start</Type>
+        </Relationship>
+    </Project>
+    <Project>
+        <ActivityDefaultCalendarObjectId>7</ActivityDefaultCalendarObjectId>
+        <DataDate>2027-08-16T00:00:00</DataDate>
+        <Id>YD-02</Id>
+        <Name>Yard drainage, south</Name>
+        <ObjectId>32</ObjectId>
+        <PlannedStartDate>2027-08-09T06:00:00</PlannedStartDate>
+        <WBSObjectId>3200</WBSObjectId>
+        <WBS>
+            <Code>S</Code>
+            <Name>South yard</Name>
+            <ObjectId>3201</ObjectId>
+            <ParentObjectId>32</ParentObjectId>
+            <SequenceNumber>1</SequenceNumber>
+        </WBS>
+        <Activity>
+            <ActualStartDate>2027-08-09T06:00:00</ActualStartDate>
+            <Id>S10</Id>
+            <Name>Trench and lay pipe</Name>
+            <ObjectId>3201</ObjectId>
+            <PlannedDuration>40</PlannedDuration>
+            <RemainingDuration>20</RemainingDuration>
+            <Type>Task Dependent</Type>
+            <WBSObjectId>3201</WBSObjectId>
+        </Activity>
+        <Activity>
+            <Id>S20</Id>
+            <Name>Tie in to north line</Name>
+            <ObjectId>3202</ObjectId>
+            <PlannedDuration>10</PlannedDuration>
+            <Type>Task Dependent</Type>
+            <WBSObjectId>3201</WBSObjectId>
+        </Activity>
+        <Relationship>
+            <Lag>24</Lag>
+            <ObjectId>3291</ObjectId>
+            <PredecessorActivityObjectId>3201</PredecessorActivityObjectId>
+            <SuccessorActivityObjectId>3202</SuccessorActivityObjectId>
+            <Type>Finish to Start</Type>
+        </Relationship>
+        <Relationship>
+            <Lag>0</Lag>
+            <ObjectId>3292</ObjectId>
+            <PredecessorActivityObjectId>3102</PredecessorActivityObjectId>
+            <PredecessorProjectObjectId>31</PredecessorProjectObjectId>
+            <SuccessorActivityObjectId>3202</SuccessorActivityObjectId>
+            <SuccessorProjectObjectId>32</SuccessorProjectObjectId>
+            <Type>Finish to Start</Type>
+        </Relationship>
+    </Project>
+    <BaselineProject>
+        <Id>YD-02 B1</Id>
+        <Name>Yard drainage, south (baseline)</Name>
+        <ObjectId>33</ObjectId>
+        <Activity>
+            <Id>S10</Id>
+            <Name>Trench and lay pipe</Name>
+            <ObjectId>3301</ObjectId>
+            <PlannedDuration>40</PlannedDuration>
+        </Activity>
+    </BaselineProject>
+    <ScheduleOptions>
+        <OutOfSequenceScheduleType>Progress Override</OutOfSequenceScheduleType>
+        <ProjectObjectId>32</ProjectObjectId>
+        <RelationshipLagCalendar>24 Hour Calendar</RelationshipLagCalendar>
+    </ScheduleOptions>
+</BusinessObjects>

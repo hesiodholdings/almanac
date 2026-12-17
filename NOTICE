@@ -1,0 +1,25 @@
+Almanac
+Copyright 2026 Hesiod Holdings LLC
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+All source code in this repository was written from scratch for this project. It contains no code copied from any
+other project or product.
+
+Format knowledge. The XER, P6 XML and Microsoft Project XML readers and writers were written from public format
+documentation and published scheduling practice. Some element names, field names and coded values (for example
+XER code values and P6 XML element order) were confirmed against the public source code and public test files of
+MPXJ (https://www.mpxj.org, https://github.com/joniles/mpxj, LGPL-2.1). Those are facts about the file formats; no
+MPXJ code, test file or binary is included in or required by this product. The sources are listed in docs/XER.md,
+docs/P6-XML.md and docs/MSPDI.md.
+
+Check rules. docs/SPEC-CHECKS.md restates, in our own words, rules from public agency scheduling specifications and
+the published DCMA 14-point assessment (DCMA-EA PAM 200.1). Sources are cited there with their public URLs.
+
+Product names. Primavera and P6 are trademarks of Oracle Corporation. Microsoft Project is a trademark of Microsoft
+Corporation. They are named only to describe file compatibility. This product is not affiliated with or endorsed
+by either company.
+
+Runtime dependencies (installed by npm, not bundled in the source):
+- @modelcontextprotocol/sdk, MIT License, used by the MCP server only.
+- zod, MIT License, used by the MCP server only.

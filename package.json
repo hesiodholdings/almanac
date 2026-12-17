@@ -1,0 +1,70 @@
+{
+  "name": "@hesiod/almanac",
+  "version": "0.1.0",
+  "description": "Read, write, calculate and check construction schedules: Primavera P6 XER, P6 XML and Microsoft Project XML. CPM, float, DCMA 14-point checks, schedule compare, and an MCP server.",
+  "license": "Apache-2.0",
+  "author": "Hesiod Holdings",
+  "type": "module",
+  "keywords": [
+    "primavera",
+    "p6",
+    "xer",
+    "pmxml",
+    "msproject",
+    "mspdi",
+    "cpm",
+    "critical-path",
+    "dcma",
+    "schedule",
+    "construction",
+    "mcp"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "almanac-mcp": "./dist/mcp/cli.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "docs"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "fixtures": "vite-node scripts/make-fixtures.ts",
+    "scan": "bash scripts/scan.sh",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run scan"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vite-node": "^2.1.9",
+    "vitest": "^2.1.0"
+  },
+  "mcpName": "com.hesiodholdings/almanac",
+  "homepage": "https://hesiodholdings.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hesiodholdings/almanac.git"
+  }
+}

@@ -1,0 +1,97 @@
+ERMHDR	20.12	2027-03-22	Project	PLANNER	planner	dbxDatabaseNoName	Project Management	USD
+%T	CURRTYPE
+%F	curr_id	decimal_digit_cnt	curr_symbol	decimal_symbol	digit_group_symbol	curr_short_name
+%R	1	2	$	.	,	USD
+%T	PROJECT
+%F	proj_id	fy_start_month_num	proj_short_name	clndr_id	plan_start_date	plan_end_date	last_recalc_date	export_flag	guid
+%R	100	1	PS-01	10	2027-03-01 00:00	2027-07-01 00:00	2027-03-22 00:00	Y	q7Rk2mTnB0aPz9xWcV1dLg
+%T	SCHEDOPTIONS
+%F	schedoptions_id	proj_id	sched_outer_depend_type	sched_retained_logic	sched_progress_override	sched_calendar_on_relationship_lag	sched_float_type
+%R	1	100	SD_Both	Y	N	rcal_Successor	FT_FFRem
+%T	CALENDAR
+%F	clndr_id	default_flag	clndr_name	proj_id	base_clndr_id	last_chng_date	clndr_type	day_hr_cnt	week_hr_cnt	month_hr_cnt	year_hr_cnt	rsrc_private	clndr_data
+%R	10	Y	Five-day week			2027-01-04 09:00	CA_Base	8	40	172	2000	N	(0||CalendarData()(  (0||DaysOfWeek()(    (0||1()())    (0||2()((0||0(s|07:00|f|11:00)())(0||1(s|12:00|f|16:00)())))    (0||3()((0||0(s|07:00|f|11:00)())(0||1(s|12:00|f|16:00)())))    (0||4()((0||0(s|07:00|f|11:00)())(0||1(s|12:00|f|16:00)())))    (0||5()((0||0(s|07:00|f|11:00)())(0||1(s|12:00|f|16:00)())))    (0||6()((0||0(s|07:00|f|11:00)())(0||1(s|12:00|f|16:00)())))    (0||7()())))  (0||VIEW(ShowTotal|Y)())  (0||Exceptions()(    (0||0(d|46458)())    (0||1(d|46483)())    (0||2(d|46487)((0||0(s|07:00|f|11:00)())(0||1(s|12:00|f|15:00)())))))))
+%R	11	N	Seven-day cure	100		2027-01-04 09:00	CA_Project	10	70	300	3650	N	(0||CalendarData()((0||DaysOfWeek()((0||1()((0||0(s|06:00|f|16:00)())))(0||2()((0||0(s|06:00|f|16:00)())))(0||3()((0||0(s|06:00|f|16:00)())))(0||4()((0||0(s|06:00|f|16:00)())))(0||5()((0||0(s|06:00|f|16:00)())))(0||6()((0||0(s|06:00|f|16:00)())))(0||7()((0||0(s|06:00|f|16:00)())))))(0||Exceptions()())))
+%R	12	N	Crane hours		10	2027-01-04 09:00	CA_Rsrc	10	40	172	2000	N	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(s|06:00|f|16:00)())))(0||3()((0||0(s|06:00|f|16:00)())))(0||4()((0||0(s|06:00|f|16:00)())))(0||5()((0||0(s|06:00|f|16:00)())))(0||6()())(0||7()())))(0||Exceptions()())))
+%R	13	N	Other job week	200		2027-01-04 09:00	CA_Project	8	40	172	2000	N	(0||CalendarData()((0||DaysOfWeek()((0||1()((0||0(s|06:00|f|16:00)())))(0||2()((0||0(s|06:00|f|16:00)())))(0||3()((0||0(s|06:00|f|16:00)())))(0||4()((0||0(s|06:00|f|16:00)())))(0||5()((0||0(s|06:00|f|16:00)())))(0||6()((0||0(s|06:00|f|16:00)())))(0||7()((0||0(s|06:00|f|16:00)())))))(0||Exceptions()())))
+%T	PROJWBS
+%F	wbs_id	proj_id	obs_id	seq_num	proj_node_flag	status_code	wbs_short_name	wbs_name	parent_wbs_id	guid
+%R	1000	100	1	0	Y	WS_Open	PS-01	Sample pump station	7	b1
+%R	1001	100	1	10	N	WS_Open	SITE	Site work	1000	b2
+%R	1002	100	1	20	N	WS_Open	WW	Wet well	1000	b3
+%R	1003	100	1	10	N	WS_Open	STR	Structure	1002	b4
+%T	TASK
+%F	task_id	proj_id	wbs_id	clndr_id	phys_complete_pct	est_wt	complete_pct_type	task_type	duration_type	status_code	task_code	task_name	rsrc_id	total_float_hr_cnt	remain_drtn_hr_cnt	act_work_qty	remain_work_qty	target_drtn_hr_cnt	cstr_date	act_start_date	act_end_date	early_start_date	cstr_type	cstr_date2	cstr_type2	guid
+%R	2000	100	1001	10	0	1	CP_Drtn	TT_Mile	DT_FixedDUR2	TK_Complete	A1000	Notice to proceed			0	0	0	0		2027-03-01 07:00	2027-03-01 07:00					g1
+%R	2001	100	1001	10	0	1	CP_Drtn	TT_Task	DT_FixedDUR2	TK_Complete	A1010	Mobilize			0	0	0	40		2027-03-01 07:00	2027-03-05 16:00					g2
+%R	2002	100	1003	10	55	1	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	A1020	Excavate wet well	401	0	32	88	72	80		2027-03-15 07:00		2027-03-22 07:00				g3
+%R	2003	100	1003	10	0	1	CP_Units	TT_Task	DT_FixedQty	TK_NotStart	A1030	Pour base slab		16	24	0	0	24	2027-04-12 00:00			2027-04-12 07:00	CS_MSOA	2027-04-30 16:00	CS_MEOB	g4
+%R	2004	100	1003	11	0	1	CP_Drtn	TT_Task	DT_FixedRate	TK_NotStart	A1040	Cure base slab		0	70	0	0	70				2027-04-15 06:00				g5
+%R	2005	100	1003	10	0	1	CP_Units	TT_Rsrc	DT_FixedDUR2	TK_NotStart	A1050	Wet well walls	400	0	120	0	120	120				2027-04-26 07:00				g6
+%R	2006	100	1001	10	0	1	CP_Drtn	TT_LOE	DT_FixedDUR2	TK_NotStart	A1060	Site supervision			160	0	0	160
+%R	2007	100	1002	10	0	1	CP_Drtn	TT_FinMile	DT_FixedDUR2	TK_NotStart	A1070	Substantial completion			0	0	0	0	2027-07-01 00:00				CS_MEOB			g8
+%R	2008	100	1003	10	0	1	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A1035	Set anchor bolts			12	0	0	12								g9
+%T	TASKPRED
+%F	task_pred_id	task_id	pred_task_id	proj_id	pred_proj_id	pred_type	lag_hr_cnt	comments
+%R	3000	2001	2000	100	100	PR_FS	0
+%R	3001	2002	2001	100	100	PR_FS	0
+%R	3002	2003	2002	100	100	PR_SS	16
+%R	3003	2004	2003	100	100	PR_FS	20
+%R	3004	2005	2004	100	100	PR_FF	-8
+%R	3005	2008	2003	100	100	PR_FS	0
+%R	3006	2005	2008	100	100	PR_FS	0
+%R	3007	2007	2006	100	100	PR_SF	0
+%R	3008	2007	2005	100	100	PR_FS	0
+%R	3009	2007	9000	100	200	PR_FS	0	link to the other job
+%T	MEMOTYPE
+%F	memo_type_id	seq_num	eps_flag	proj_flag	wbs_flag	task_flag	memo_type
+%R	1	0	N	Y	Y	Y	Risk notes
+%T	RSRC
+%F	rsrc_id	parent_rsrc_id	clndr_id	rsrc_name	rsrc_short_name	def_qty_per_hr	cost_qty_type	active_flag	rsrc_type
+%R	400		12	Crawler crane	CRANE	1	QT_Hour	Y	RT_Equip
+%R	401			Laborer crew	LAB	2	QT_Hour	Y	RT_Labor
+%R	402			Ready-mix concrete	CONC	1	QT_Hour	Y	RT_Mat
+%T	RSRCRATE
+%F	rsrc_rate_id	rsrc_id	max_qty_per_hr	cost_per_qty	start_date	cost_per_qty2
+%R	500	400	1	185.5000	2027-01-01 00:00	200.0000
+%R	501	400	1	191.2550	2027-07-01 00:00
+%R	502	401	2	62.0000	2027-01-01 00:00
+%R	503	402	1	165.0040	2027-01-01 00:00
+%T	ACCOUNT
+%F	acct_id	parent_acct_id	acct_seq_num	acct_name	acct_short_name	acct_descr
+%R	700		1	Concrete	03	
+%R	701		2	Earthwork	02	
+%R	702	700	3	Concrete equipment	03.EQ	
+%T	TASKRSRC
+%F	taskrsrc_id	task_id	proj_id	cost_qty_link_flag	role_id	acct_id	rsrc_id	remain_qty	target_qty	act_ot_qty	act_reg_qty	cost_per_qty	target_cost	act_reg_cost	act_ot_cost	remain_cost	rsrc_type
+%R	600	2005	100	Y		702	400	120	120	0	0	185.5000	22260.0000	0.0000	0.0000	22260.0000	RT_Equip
+%R	601	2002	100	Y		701	401	72	160	8	80	62.0000	9920.0000	4960.0000	744.0000	4464.0000	RT_Labor
+%R	602	2003	100	Y	9			24	24	0	0	0.0000	0.0000	0.0000	0.0000	0.0000	
+%T	PROJCOST
+%F	cost_item_id	acct_id	proj_id	task_id	cost_type_id	cost_name	target_cost	act_cost	remain_cost	cost_load_type
+%R	800	700	100	2003	1	Pump rental	1250.00	0.00	1250.00	CL_Uniform
+%T	ACTVTYPE
+%F	actv_code_type_id	actv_short_len	seq_num	actv_code_type	proj_id	wbs_id	actv_code_type_scope
+%R	900	4	1	Phase			AS_Global
+%R	901	6	2	Area	100		AS_Project
+%R	902	4	3	Crew	200		AS_Project
+%R	903	4	4	Region			AS_EPS
+%T	ACTVCODE
+%F	actv_code_id	parent_actv_code_id	actv_code_type_id	actv_code_name	short_name	seq_num
+%R	950		900	Construction	CON	1
+%R	951		900	Start-up	STU	2
+%R	952		901	Wet well	WW	1
+%R	953	952	901	North wall	WW-N	2
+%R	954		902	Crew one	C1	1
+%T	TASKACTV
+%F	task_id	actv_code_type_id	actv_code_id	proj_id
+%R	2002	900	950	100
+%R	2005	901	953	100
+%R	2007	900	951	100
+%T	UDFTYPE
+%F	udf_type_id	table_name	udf_type_name	udf_type_label	logical_data_type
+%R	1100	TASK	user_field_1	Permit number	FT_TEXT
+%T	UDFVALUE
+%F	udf_type_id	fk_id	proj_id	udf_date	udf_number	udf_text
+%R	1100	2003	100			Permit 27-114
+%E

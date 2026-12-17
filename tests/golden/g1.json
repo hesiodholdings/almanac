@@ -1,0 +1,101 @@
+{
+  "id": "G1",
+  "title": "Box culvert outfall, 12 activities, two calendars",
+  "method": "docs/G1.md",
+  "units": "Durations, lags and floats in whole workdays. Dates are calendar days (YYYY-MM-DD). A start date means the start of that day; a finish date means the end of that day.",
+  "rules": {
+    "lagCalendar": "successor",
+    "floatCalendar": "activity",
+    "totalFloat": "workdays on the activity calendar from early start to late start (equal to early finish to late finish)",
+    "freeFloat": "most workdays on the activity calendar the whole activity can slip before any successor's early date or the project early finish moves",
+    "critical": "total float of zero or less",
+    "openEnds": "activities without predecessors start at the project start; activities without successors finish by the project early finish"
+  },
+  "project": {
+    "start": "2027-03-01",
+    "earlyFinish": "2027-04-12"
+  },
+  "calendars": [
+    {
+      "id": "C5",
+      "name": "Five-day week",
+      "workweek": ["mon", "tue", "wed", "thu", "fri"],
+      "holidays": [
+        { "date": "2027-03-12", "name": "Spring holiday" },
+        { "date": "2027-04-06", "name": "Founders holiday" }
+      ]
+    },
+    {
+      "id": "C7",
+      "name": "Seven-day week",
+      "workweek": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+      "holidays": []
+    }
+  ],
+  "activities": [
+    { "id": "A010", "name": "Mobilize", "calendar": "C5", "duration": 3 },
+    { "id": "A020", "name": "Survey and layout", "calendar": "C5", "duration": 2 },
+    { "id": "A030", "name": "Clear and grub", "calendar": "C5", "duration": 4 },
+    { "id": "A040", "name": "Excavate structure", "calendar": "C5", "duration": 5 },
+    { "id": "A050", "name": "Dewater excavation", "calendar": "C7", "duration": 10 },
+    { "id": "A060", "name": "Form and pour base slab", "calendar": "C5", "duration": 3 },
+    { "id": "A070", "name": "Cure base slab", "calendar": "C7", "duration": 4 },
+    { "id": "A080", "name": "Form and pour walls", "calendar": "C5", "duration": 5 },
+    { "id": "A090", "name": "Cure walls", "calendar": "C7", "duration": 7 },
+    { "id": "A100", "name": "Lay outlet pipe", "calendar": "C5", "duration": 4, "constraint": { "type": "startOnOrAfter", "date": "2027-03-20" } },
+    { "id": "A110", "name": "Backfill structure", "calendar": "C5", "duration": 4 },
+    { "id": "A120", "name": "Restore site and demobilize", "calendar": "C5", "duration": 3 }
+  ],
+  "relationships": [
+    { "pred": "A010", "succ": "A020", "type": "FS", "lag": 0 },
+    { "pred": "A010", "succ": "A030", "type": "SS", "lag": 1 },
+    { "pred": "A020", "succ": "A040", "type": "FS", "lag": 0 },
+    { "pred": "A030", "succ": "A040", "type": "FF", "lag": 2 },
+    { "pred": "A040", "succ": "A050", "type": "SS", "lag": 1 },
+    { "pred": "A040", "succ": "A060", "type": "FS", "lag": -1 },
+    { "pred": "A040", "succ": "A100", "type": "SS", "lag": 3 },
+    { "pred": "A050", "succ": "A120", "type": "FS", "lag": 0 },
+    { "pred": "A060", "succ": "A070", "type": "FS", "lag": 0 },
+    { "pred": "A070", "succ": "A080", "type": "FS", "lag": 0 },
+    { "pred": "A080", "succ": "A090", "type": "FS", "lag": 0 },
+    { "pred": "A090", "succ": "A110", "type": "FS", "lag": 0 },
+    { "pred": "A100", "succ": "A110", "type": "FF", "lag": 2 },
+    { "pred": "A110", "succ": "A050", "type": "SF", "lag": 0 },
+    { "pred": "A110", "succ": "A120", "type": "SS", "lag": 2 },
+    { "pred": "A110", "succ": "A120", "type": "FF", "lag": 1 }
+  ],
+  "results": [
+    { "id": "A010", "earlyStart": "2027-03-01", "earlyFinish": "2027-03-03", "lateStart": "2027-03-01", "lateFinish": "2027-03-03", "totalFloat": 0, "freeFloat": 0, "critical": true, "drivenBy": ["project start"] },
+    { "id": "A020", "earlyStart": "2027-03-04", "earlyFinish": "2027-03-05", "lateStart": "2027-03-04", "lateFinish": "2027-03-05", "totalFloat": 0, "freeFloat": 0, "critical": true, "drivenBy": ["A010 FS 0"] },
+    { "id": "A030", "earlyStart": "2027-03-02", "earlyFinish": "2027-03-05", "lateStart": "2027-03-05", "lateFinish": "2027-03-10", "totalFloat": 3, "freeFloat": 3, "critical": false, "drivenBy": ["A010 SS 1"] },
+    { "id": "A040", "earlyStart": "2027-03-08", "earlyFinish": "2027-03-15", "lateStart": "2027-03-08", "lateFinish": "2027-03-15", "totalFloat": 0, "freeFloat": 0, "critical": true, "drivenBy": ["A020 FS 0"] },
+    { "id": "A050", "earlyStart": "2027-03-26", "earlyFinish": "2027-04-04", "lateStart": "2027-03-29", "lateFinish": "2027-04-07", "totalFloat": 3, "freeFloat": 3, "critical": false, "drivenBy": ["A110 SF 0"] },
+    { "id": "A060", "earlyStart": "2027-03-15", "earlyFinish": "2027-03-17", "lateStart": "2027-03-15", "lateFinish": "2027-03-17", "totalFloat": 0, "freeFloat": 0, "critical": true, "drivenBy": ["A040 FS -1"] },
+    { "id": "A070", "earlyStart": "2027-03-18", "earlyFinish": "2027-03-21", "lateStart": "2027-03-18", "lateFinish": "2027-03-21", "totalFloat": 0, "freeFloat": 0, "critical": true, "drivenBy": ["A060 FS 0"] },
+    { "id": "A080", "earlyStart": "2027-03-22", "earlyFinish": "2027-03-26", "lateStart": "2027-03-22", "lateFinish": "2027-03-26", "totalFloat": 0, "freeFloat": 0, "critical": true, "drivenBy": ["A070 FS 0"] },
+    { "id": "A090", "earlyStart": "2027-03-27", "earlyFinish": "2027-04-02", "lateStart": "2027-03-29", "lateFinish": "2027-04-04", "totalFloat": 2, "freeFloat": 2, "critical": false, "drivenBy": ["A080 FS 0"] },
+    { "id": "A100", "earlyStart": "2027-03-22", "earlyFinish": "2027-03-25", "lateStart": "2027-04-01", "lateFinish": "2027-04-07", "totalFloat": 8, "freeFloat": 8, "critical": false, "drivenBy": ["start on or after"] },
+    { "id": "A110", "earlyStart": "2027-04-05", "earlyFinish": "2027-04-09", "lateStart": "2027-04-05", "lateFinish": "2027-04-09", "totalFloat": 0, "freeFloat": 0, "critical": true, "drivenBy": ["A090 FS 0"] },
+    { "id": "A120", "earlyStart": "2027-04-08", "earlyFinish": "2027-04-12", "lateStart": "2027-04-08", "lateFinish": "2027-04-12", "totalFloat": 0, "freeFloat": 0, "critical": true, "drivenBy": ["A110 SS 2", "A110 FF 1"] }
+  ],
+  "calendarSteps": [
+    { "op": "next", "calendar": "C5", "date": "2027-03-20", "result": "2027-03-22" },
+    { "op": "next", "calendar": "C5", "date": "2027-04-03", "result": "2027-04-05" },
+    { "op": "next", "calendar": "C5", "date": "2027-04-06", "result": "2027-04-07" },
+    { "op": "next", "calendar": "C7", "date": "2027-03-27", "result": "2027-03-27" },
+    { "op": "finish", "calendar": "C5", "start": "2027-03-08", "days": 5, "result": "2027-03-15" },
+    { "op": "finish", "calendar": "C5", "start": "2027-04-05", "days": 4, "result": "2027-04-09" },
+    { "op": "finish", "calendar": "C7", "start": "2027-03-26", "days": 10, "result": "2027-04-04" },
+    { "op": "finish", "calendar": "C7", "start": "2027-03-27", "days": 7, "result": "2027-04-02" },
+    { "op": "start", "calendar": "C5", "finish": "2027-04-07", "days": 4, "result": "2027-04-01" },
+    { "op": "start", "calendar": "C7", "finish": "2027-04-07", "days": 10, "result": "2027-03-29" },
+    { "op": "count", "calendar": "C5", "from": "2027-03-22", "to": "2027-04-01", "result": 8 },
+    { "op": "count", "calendar": "C7", "from": "2027-03-26", "to": "2027-03-29", "result": 3 },
+    { "op": "move", "calendar": "C5", "from": { "date": "2027-03-05", "edge": "end" }, "lag": 2, "result": { "date": "2027-03-09", "edge": "end" } },
+    { "op": "move", "calendar": "C5", "from": { "date": "2027-03-15", "edge": "end" }, "lag": -1, "result": { "date": "2027-03-15", "edge": "start" } },
+    { "op": "move", "calendar": "C5", "from": { "date": "2027-03-08", "edge": "start" }, "lag": 3, "result": { "date": "2027-03-10", "edge": "end" } },
+    { "op": "move", "calendar": "C5", "from": { "date": "2027-04-05", "edge": "start" }, "lag": 2, "result": { "date": "2027-04-07", "edge": "end" } },
+    { "op": "move", "calendar": "C5", "from": { "date": "2027-04-09", "edge": "end" }, "lag": 1, "result": { "date": "2027-04-12", "edge": "end" } },
+    { "op": "move", "calendar": "C7", "from": { "date": "2027-03-08", "edge": "start" }, "lag": 1, "result": { "date": "2027-03-08", "edge": "end" } }
+  ]
+}

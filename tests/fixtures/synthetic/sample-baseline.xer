@@ -1,0 +1,102 @@
+ERMHDR	20.12	2027-03-01	Project	almanac	almanac	dbxDatabaseNoName	Project Management	USD
+%T	PROJECT
+%F	proj_id	proj_short_name	clndr_id	plan_start_date	plan_end_date	last_recalc_date	export_flag
+%R	1	SAMPLE-1	1	2027-03-01 08:00			Y
+%T	CALENDAR
+%F	clndr_id	clndr_name	clndr_type	proj_id	base_clndr_id	day_hr_cnt	week_hr_cnt	clndr_data
+%R	1	Five-day week	CA_Project	1		8	40	(0||CalendarData()((0||DaysOfWeek()((0||1()())(1||2()((0||0(s|08:00|f|16:00)())))(2||3()((0||0(s|08:00|f|16:00)())))(3||4()((0||0(s|08:00|f|16:00)())))(4||5()((0||0(s|08:00|f|16:00)())))(5||6()((0||0(s|08:00|f|16:00)())))(6||7()())))(1||Exceptions()((0||0(d|46538)())(1||0(d|46573)())))))
+%R	2	Seven-day week	CA_Project	1		8	56	(0||CalendarData()((0||DaysOfWeek()((0||1()((0||0(s|08:00|f|16:00)())))(1||2()((0||0(s|08:00|f|16:00)())))(2||3()((0||0(s|08:00|f|16:00)())))(3||4()((0||0(s|08:00|f|16:00)())))(4||5()((0||0(s|08:00|f|16:00)())))(5||6()((0||0(s|08:00|f|16:00)())))(6||7()((0||0(s|08:00|f|16:00)())))))(1||Exceptions()())))
+%T	SCHEDOPTIONS
+%F	schedoptions_id	proj_id	sched_retained_logic	sched_progress_override	sched_calendar_on_relationship_lag
+%R	1	1	Y	N	rcal_Successor
+%T	PROJWBS
+%F	wbs_id	proj_id	parent_wbs_id	wbs_short_name	wbs_name	seq_num	proj_node_flag
+%R	1	1		SAMPLE	Sample pump station upgrade	1	Y
+%R	2	1	1	SAMPLE.1	General and procurement	1	N
+%R	3	1	1	SAMPLE.2	Site work	2	N
+%R	4	1	1	SAMPLE.3	Wet well structure	3	N
+%R	5	1	1	SAMPLE.4	Mechanical and electrical	4	N
+%R	6	1	1	SAMPLE.5	Completion	5	N
+%T	RSRC
+%F	rsrc_id	clndr_id	rsrc_name	rsrc_short_name	def_qty_per_hr	rsrc_type
+%R	1		Concrete crew	R1	4	RT_Labor
+%R	2		Electrician	R2	1	RT_Labor
+%R	3		Excavator	R3	1	RT_Equip
+%T	RSRCRATE
+%F	rsrc_rate_id	rsrc_id	cost_per_qty	start_date
+%R	1	1	85.00	2027-01-01 00:00
+%R	2	2	110.00	2027-01-01 00:00
+%R	3	3	150.00	2027-01-01 00:00
+%T	ACTVTYPE
+%F	actv_code_type_id	seq_num	actv_code_type	proj_id	wbs_id	actv_code_type_scope
+%R	1	1	Area	1		AS_Project
+%R	2	2	Responsibility	1		AS_Project
+%T	ACTVCODE
+%F	actv_code_id	parent_actv_code_id	actv_code_type_id	actv_code_name	short_name	seq_num
+%R	1		1	Site	SITE	1
+%R	2		1	Wet well	WW	2
+%R	3	2	1	Wet well interior	WW.IN	3
+%R	4		2	General contractor	GC	1
+%R	5		2	Electrical subcontractor	EL	2
+%T	TASK
+%F	task_id	proj_id	wbs_id	clndr_id	task_code	task_name	task_type	duration_type	complete_pct_type	status_code	target_drtn_hr_cnt	remain_drtn_hr_cnt	act_start_date	act_end_date	phys_complete_pct	act_work_qty	remain_work_qty	cstr_type	cstr_date	cstr_type2	cstr_date2
+%R	1	1	2	1	A1000	Notice to proceed	TT_Mile	DT_FixedDUR2	CP_Drtn	TK_NotStart	0				0						
+%R	2	1	2	1	A1010	Mobilize to site	TT_Task	DT_FixedDUR2	CP_Drtn	TK_NotStart	24				0						
+%R	3	1	2	1	A1020	Submittals: pumps and motors	TT_Task	DT_FixedDUR2	CP_Drtn	TK_NotStart	80				0						
+%R	4	1	2	1	A1030	Fabricate and deliver pumps	TT_Task	DT_FixedDUR2	CP_Drtn	TK_NotStart	320				0						
+%R	5	1	3	1	A1040	Excavate wet well	TT_Task	DT_FixedDUR2	CP_Drtn	TK_NotStart	64				0						
+%R	6	1	4	1	A1050	Place base slab	TT_Task	DT_FixedDUR2	CP_Drtn	TK_NotStart	24				0						
+%R	7	1	4	2	A1060	Cure base slab	TT_Task	DT_FixedDUR2	CP_Drtn	TK_NotStart	56				0						
+%R	8	1	4	1	A1070	Form and place walls	TT_Task	DT_FixedDUR2	CP_Drtn	TK_NotStart	80				0						
+%R	9	1	3	1	A1080	Backfill wet well	TT_Task	DT_FixedDUR2	CP_Drtn	TK_NotStart	40				0						
+%R	10	1	5	1	A1090	Set pumps and piping	TT_Task	DT_FixedDUR2	CP_Drtn	TK_NotStart	32				0						
+%R	11	1	5	1	A1100	Electrical and controls	TT_Task	DT_FixedDUR2	CP_Drtn	TK_NotStart	96				0						
+%R	12	1	5	1	A1110	Start-up and testing	TT_Task	DT_FixedDUR2	CP_Drtn	TK_NotStart	40				0						
+%R	13	1	6	1	A1130	Substantial completion	TT_FinMile	DT_FixedDUR2	CP_Drtn	TK_NotStart	0				0			CS_MEOB	2027-08-31 16:00		
+%T	TASKPRED
+%F	task_pred_id	task_id	pred_task_id	proj_id	pred_proj_id	pred_type	lag_hr_cnt
+%R	1	2	1	1	1	PR_FS	0
+%R	2	3	1	1	1	PR_FS	0
+%R	3	4	3	1	1	PR_FS	0
+%R	4	5	2	1	1	PR_FS	0
+%R	5	6	5	1	1	PR_FS	0
+%R	6	7	6	1	1	PR_FS	0
+%R	7	8	7	1	1	PR_FS	0
+%R	8	9	8	1	1	PR_FS	0
+%R	9	10	8	1	1	PR_FS	0
+%R	10	10	4	1	1	PR_FS	0
+%R	11	11	10	1	1	PR_SS	24
+%R	12	12	10	1	1	PR_FS	0
+%R	13	12	11	1	1	PR_FS	0
+%R	14	13	12	1	1	PR_FS	0
+%R	15	13	9	1	1	PR_FS	0
+%T	TASKRSRC
+%F	taskrsrc_id	task_id	proj_id	acct_id	rsrc_id	remain_qty	target_qty	act_reg_qty	act_ot_qty	target_cost	act_reg_cost	act_ot_cost	remain_cost
+%R	1	5	1		3	64	64	0		9600.00	0.00		9600.00
+%R	2	6	1		1	96	96	0		8160.00	0.00		8160.00
+%R	3	8	1		1	384	384	0		32640.00	0.00		32640.00
+%R	4	11	1		2	240	240	0		26400.00	0.00		26400.00
+%T	PROJCOST
+%F	cost_item_id	acct_id	proj_id	task_id	cost_name	target_cost	act_cost	remain_cost
+%R	1		1	4	Pumps and motors	185000.00	0.00	185000.00
+%T	TASKACTV
+%F	task_id	actv_code_type_id	actv_code_id	proj_id
+%R	2	1	1	1
+%R	5	1	2	1
+%R	6	1	2	1
+%R	7	1	2	1
+%R	8	1	2	1
+%R	9	1	1	1
+%R	10	1	3	1
+%R	11	1	3	1
+%R	12	1	3	1
+%R	2	2	4	1
+%R	5	2	4	1
+%R	6	2	4	1
+%R	7	2	4	1
+%R	8	2	4	1
+%R	9	2	4	1
+%R	10	2	4	1
+%R	11	2	5	1
+%R	12	2	5	1
+%E
