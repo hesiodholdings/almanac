@@ -205,6 +205,8 @@ export interface CalendarRead {
   /** Weekdays the calendar sets, with their hours when it gives them. */
   days: Partial<Record<Weekday, { working: boolean; hours?: number }>>;
   exceptions: CalendarException[];
+  /** The longest worked exception day's hours, for a calendar whose week names no working day. */
+  exceptionHours?: number;
 }
 
 export function readCalendarElement(c: XmlElement, issue: (code: string, where: string, message: string) => void): CalendarRead {
@@ -218,7 +220,9 @@ export function readCalendarElement(c: XmlElement, issue: (code: string, where: 
   };
   if (baseUid && baseUid !== "-1") out.baseUid = baseUid;
   const byDate = new Map<string, CalendarException>();
-  const addException = (days: DateString[], working: boolean, name: string | undefined) => {
+  const addException = (days: DateString[], working: boolean, name: string | undefined, times?: XmlElement) => {
+    const h = working ? workingHours(times) : undefined;
+    if (h !== undefined && h > 0) out.exceptionHours = Math.max(out.exceptionHours ?? 0, h);
     for (const date of days) {
       const e: CalendarException = { date, working };
       if (name) e.name = name;
@@ -232,7 +236,7 @@ export function readCalendarElement(c: XmlElement, issue: (code: string, where: 
       const tp = child(d, "TimePeriod");
       const days = periodDays(valueOf(tp, "FromDate"), valueOf(tp, "ToDate"));
       if (!days) { issue("badException", `${w}.WeekDays`, "an exception day has no readable period; skipped"); continue; }
-      addException(days, working, undefined);
+      addException(days, working, undefined, child(d, "WorkingTimes"));
       continue;
     }
     const day = DAY_TYPES[type];
@@ -250,7 +254,7 @@ export function readCalendarElement(c: XmlElement, issue: (code: string, where: 
     }
     const days = periodDays(valueOf(tp, "FromDate"), valueOf(tp, "ToDate"));
     if (!days) { issue("badException", `${w}.Exceptions[${name ?? ""}]`, "an exception has no readable period; skipped"); continue; }
-    addException(days, flag(valueOf(x, "DayWorking")), name);
+    addException(days, flag(valueOf(x, "DayWorking")), name, child(x, "WorkingTimes"));
   }
   if (child(c, "WorkWeeks")) issue("workWeeksNotRead", `${w}.WorkWeeks`, "work weeks for date ranges are not read; the default week is used");
   out.exceptions = [...byDate.values()].sort((a, b) => cmp(a.date, b.date));
@@ -279,7 +283,10 @@ export function resolveCalendars(reads: CalendarRead[], defaultHours: number, is
     if (!known) issue("noWorkWeek", `${w}.WeekDays`, "the calendar names no work week; read as Monday to Friday");
     const workweek = known ? order.filter((d) => day(d)?.working) : order.slice(0, 5);
     const hours = workweek.map((d) => day(d)?.hours).filter((h): h is number => h !== undefined && h > 0);
-    let hoursPerDay = hours.length ? Math.max(...hours) : defaultHours;
+    // A week with no working day (a calendar of listed workdays) takes its hours from the worked exception days, not
+    // from the project's minutes per day, which belong to another calendar (volume test, 2026-12-17).
+    const listed = ch.map((x) => x.exceptionHours).find((x) => x !== undefined);
+    let hoursPerDay = hours.length ? Math.max(...hours) : listed ?? defaultHours;
     if (!(hoursPerDay > 0 && hoursPerDay <= 24)) hoursPerDay = 8;
     const cal: Calendar = {
       id: r.uid, name: r.name, scope: r.isBase ? "global" : "resource", workweek, hoursPerDay, exceptions: r.exceptions,

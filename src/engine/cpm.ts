@@ -33,7 +33,7 @@
 import type { Activity, Constraint, ProgressMode, Relationship, RelationshipType, Schedule } from "./model";
 import { RELATIONSHIP_TYPES, isDerived, remainingDurationOf } from "./model";
 import {
-  countWorkdaysN, dateOf, dayNumber, finishFromN, movePointN, nextWorkdayN, prevWorkdayN, startFromN,
+  countWorkdaysN, dateOf, dayNumber, earliestStartForFinishN, finishFromN, movePointN, nextWorkdayN, prevWorkdayN, startFromN,
   workCalendar, workCalendars, type WorkCalendar,
 } from "./calendar";
 
@@ -152,7 +152,8 @@ function startFromStartBound(n: Node, p: number): number {
 /** Earliest start point allowed by a lower bound on the finish point. */
 function startFromFinishBound(n: Node, p: number): number {
   if (n.shape !== "span") return startFromStartBound(n, p);
-  return startFromN(n.cal, nextWorkdayN(n.cal, p - 1), n.days);
+  // A calendar of listed workdays can run out going back; then its first listed day is the earliest start (volume test).
+  return earliestStartForFinishN(n.cal, nextWorkdayN(n.cal, p - 1), n.days);
 }
 /** Latest finish point allowed by an upper bound on the start point. */
 export function finishFromStartLimit(n: Node, p: number): number {

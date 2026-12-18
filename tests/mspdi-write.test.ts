@@ -527,3 +527,26 @@ describe("writeMspdi to a new file", () => {
     sameAs(readMspdi(w.text).schedule!, s);
   });
 });
+
+describe("calendar of listed workdays only", () => {
+  // Found by the volume test (eval/volume in hesiod-checks-api): a calendar with no work week read back with the
+  // project's minutes per day (here the 10-hour default calendar's), so its activities' durations shrank silently.
+  it("keeps its hours per day and its activities' durations through a write and read", () => {
+    const days = ["2027-03-02", "2027-03-04", "2027-03-09", "2027-03-11", "2027-03-16", "2027-03-18", "2027-03-23", "2027-03-25"];
+    const s: Schedule = {
+      project: { id: "P", name: "P", start: "2027-03-01", defaultCalendarId: "C4", lagCalendar: "successor", progressMode: "retainedLogic" },
+      calendars: [
+        { id: "C4", name: "Four tens", scope: "project", workweek: ["mon", "tue", "wed", "thu"], hoursPerDay: 10, exceptions: [] },
+        { id: "CL", name: "Listed", scope: "project", workweek: [], hoursPerDay: 8, exceptions: days.map((date) => ({ date, working: true })) },
+      ],
+      wbs: [{ id: "W", code: "W", name: "W", seq: 1 }],
+      activities: [{ id: "A1", name: "A1", wbsId: "W", calendarId: "CL", type: "task", durationType: "fixedDurationAndUnits",
+        percentCompleteType: "duration", originalDuration: 5, percentComplete: 0 }],
+      relationships: [], resources: [], assignments: [], costAccounts: [], expenses: [], codeTypes: [], codeAssignments: [],
+    };
+    expect(validateSchedule(s)).toEqual([]);
+    const back = readMspdi(writeMspdi(s).text).schedule!;
+    const cl = back.calendars.find((c) => c.workweek.length === 0)!;
+    expect([cl.hoursPerDay, back.activities[0]!.originalDuration, back.activities[0]!.calendarId]).toEqual([8, 5, cl.id]);
+  });
+});

@@ -411,3 +411,18 @@ describe("progress and the data date", () => {
     expect(by.get("A")).toMatchObject({ earlyStart: "2027-03-01", earlyFinish: "2027-03-02", drivenBy: ["project start"] });
   });
 });
+
+describe("calendar of listed workdays only", () => {
+  // Found by the volume test (eval/volume in hesiod-checks-api): a finish bound that reaches back past a listed-day
+  // calendar's first workday threw "no workday on or before" although the project start bound decides the date.
+  const days = ["2027-03-01", "2027-03-02", "2027-03-03", "2027-03-04", "2027-03-05", "2027-03-08", "2027-03-09", "2027-03-10",
+    "2027-03-11", "2027-03-12", "2027-03-15", "2027-03-16"];
+  const CL: Calendar = { ...C5, id: "CL", name: "Listed", workweek: [], exceptions: days.map((date) => ({ date, working: true })) };
+
+  it("places a task whose finish bound would start it before the first listed day", () => {
+    const r = run([{ id: "A1" }, { id: "A2", calendarId: "CL", originalDuration: 10 }], [link("A1", "A2", "FF")], {}, [C5, C7, CL]);
+    expect(dates(r.by.get("A2"))).toEqual(["2027-03-01", "2027-03-12", "2027-03-01", "2027-03-12"]);
+    expect(r.by.get("A2")!.drivenBy).toEqual(["project start", "A1 FF 0"]);
+  });
+});
+

@@ -460,6 +460,19 @@ describe("DCMA 14 points", () => {
     expect([broken.result.status, broken.findings[0]!.severity, broken.result.metric!.text]).toEqual(["fail", "warning", "0 of 600 workdays"]);
   });
 
+  it("DC-12 passes an intact path that crosses calendars, though the finish moves a workday less", () => {
+    // Found by the volume test (eval/volume in hesiod-checks-api): 149 of 600 clean, fully linked networks failed.
+    // A1 delayed 600 C5 workdays finishes Fri 2029-06-22; A2 on the seven-day calendar then runs Sat 06-23 to Fri
+    // 06-29 straight through the C5 holiday Wed 06-27, so MF moves 599 C5 workdays with the logic intact.
+    const C5h: Calendar = { ...C5, exceptions: [{ date: "2029-06-27", working: false }] };
+    const C7: Calendar = { ...C5, id: "C7", name: "Seven", workweek: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] };
+    const r = of(sched({ calendars: [C5h, C7], acts: withActs({ id: "A2", calendarId: "C7", originalDuration: 7 }) }), "DC-12");
+    expect([r.result.status, r.findings[0]!.activityId, r.result.metric!.text]).toEqual(["pass", "A1", "599 of 600 workdays"]);
+    // A link out of the delayed activity's start carries nothing of its delay, even when it drives.
+    const ss = of(sched({ calendars: [C5h, C7], links: [link("M0", "A1"), link("A1", "A2", "SS"), link("A2", "MF")] }), "DC-12");
+    expect(ss.result.status).toBe("fail");
+  });
+
   it("DC-13 critical path length index", () => {
     const pass = of(sched(), "DC-13");
     expect([pass.result.status, pass.result.metric!.text, pass.findings[0]!.activityId]).toEqual(["pass", "2.30", "MF"]);

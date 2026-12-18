@@ -1172,14 +1172,38 @@ const CHECKS: Check[] = [
       const delayed: Activity = started
         ? { ...a, remainingDuration: remainingDurationOf(a) + delay }
         : { ...a, originalDuration: a.originalDuration + delay, ...(a.remainingDuration !== undefined ? { remainingDuration: a.remainingDuration + delay } : {}) };
-      const after = cpm({ ...c.s, activities: c.s.activities.map((x) => (x.id === id ? delayed : x)) });
+      const delayedFloat = floatAnalysis({ ...c.s, activities: c.s.activities.map((x) => (x.id === id ? delayed : x)) }, { maxPaths: 0 });
+      const after = delayedFloat.cpm;
       // The finish milestone's early finish, else the project's: the delayed activity's own finish always moves the
       // latest early finish of all, so only the milestone shows whether the delay reaches the end of the network.
       const fm = c.finishMilestone;
       const end = (r: CpmResult) => (fm ? r.activities.find((x) => x.id === fm.id)!.earlyFinish ?? r.earlyFinish : r.earlyFinish);
       const w = c.cal(a.calendarId);
       const moved = countWorkdaysN(w, dayNumber(end(c.cpm)) + 1, dayNumber(end(after)) + 1);
-      const failed = moved < delay;
+      // The path holds when, after the delay, the delayed activity drives the finish: it is reached from the finish
+      // milestone (else from the activities finishing at the project finish) back along driving links. The workdays
+      // moved are reported but do not decide it: where the path crosses calendars or holidays the same delay moves the
+      // finish a few workdays more or fewer on any one calendar, with the logic intact (volume test, 2026-12-17).
+      let reaches: boolean;
+      if (fm && after.activities.find((x) => x.id === fm.id)!.status !== "complete") {
+        // Only the delayed activity's finish moved, so its own way out is a link from its finish (FS or FF); every
+        // activity after it moves start and finish together, so any driving link carries the delay on.
+        const drivers = new Map<string, { predId: string; fromFinish: boolean }[]>();
+        for (const l of delayedFloat.links)
+          if (l.driving) drivers.set(l.succId, [...(drivers.get(l.succId) ?? []), { predId: l.predId, fromFinish: l.type[0] === "F" }]);
+        const seen = new Set<string>([fm.id]);
+        const stack = [fm.id];
+        reaches = false;
+        while (stack.length && !reaches) {
+          for (const d of drivers.get(stack.pop()!) ?? []) {
+            if (d.predId === id) { if (d.fromFinish) reaches = true; continue; }
+            if (!seen.has(d.predId)) { seen.add(d.predId); stack.push(d.predId); }
+          }
+        }
+      } else {
+        reaches = delayedFloat.longestPath.includes(id);
+      }
+      const failed = !reaches;
       const metric = { count: moved, population: delay, text: `${moved} of ${delay} workdays` };
       return {
         metric, failed,

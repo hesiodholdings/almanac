@@ -169,6 +169,19 @@ export function startFromN(c: WorkCalendar, finish: number, days: number): numbe
   return movePointN(c, finish + 1, -days);
 }
 
+/**
+ * The earliest start day of a span of days workdays that finishes on day finish or later: the start that finishes
+ * exactly there, or, on a calendar of listed workdays only that lists fewer than days of them up to finish, its first
+ * listed workday (any start finishes late enough, and none is earlier).
+ */
+export function earliestStartForFinishN(c: WorkCalendar, finish: number, days: number): number {
+  if (!hasWeek(c)) {
+    const first = c.extraWorkdays[0];
+    if (first !== undefined && countWorkdaysN(c, first, finish + 1) < days) return first;
+  }
+  return startFromN(c, finish, days);
+}
+
 // ---- The same steps on dates and points ----
 
 export const isWorkday = (c: WorkCalendar, date: DateString) => worksOn(c, dayNumber(date));
